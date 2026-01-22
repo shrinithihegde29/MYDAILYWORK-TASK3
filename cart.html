@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart - Nuvexa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+      background: #e3e6e6;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      background: #131921;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 8px 10px;
+      height: 60px;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff9900;
+      margin-right: 20px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .search {
+      flex: 1;
+      display: flex;
+      max-width: 800px;
+    }
+    .search input {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      font-size: 14px;
+    }
+    .search button {
+      background: #febd69;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 0 4px 4px 0;
+    }
+    .nav-links {
+      display: flex;
+      margin-left: 20px;
+    }
+    .nav-link {
+      color: #cccccc;
+      font-size: 12px;
+      margin: 0 10px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .nav-link .top {
+      font-size: 14px;
+      color: white;
+      font-weight: bold;
+    }
+    .cart {
+      display: flex;
+      align-items: center;
+      margin-left: 20px;
+      cursor: pointer;
+      text-decoration: none;
+      color: white;
+    }
+
+    /* ===== CART CONTENT ===== */
+    .cart-container {
+      max-width: 1200px;
+      margin: 20px auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .cart-items {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .cart-header {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #0f1111;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    .cart-item {
+      display: flex;
+      padding: 15px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .item-image {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      margin-right: 20px;
+    }
+
+    .item-details {
+      flex: 1;
+    }
+
+    .item-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f1111;
+      margin-bottom: 5px;
+    }
+
+    .item-price {
+      font-size: 18px;
+      color: #b12704;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .quantity label {
+      margin-right: 10px;
+      font-weight: bold;
+    }
+
+    .quantity select {
+      padding: 5px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    .delete-btn {
+      color: #007185;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+      text-decoration: none;
+    }
+
+    .delete-btn:hover {
+      color: #c7511f;
+      text-decoration: underline;
+    }
+
+    /* ===== CART SUMMARY ===== */
+    .cart-summary {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      height: fit-content;
+    }
+
+    .summary-header {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #0f1111;
+    }
+
+    .subtotal {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: #ffd814;
+      border: 1px solid #fcd200;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .checkout-btn:hover {
+      background: #f7ca00;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 50px 20px;
+      color: #565959;
+    }
+
+    .empty-cart h2 {
+      margin-bottom: 20px;
+      color: #0f1111;
+    }
+
+    .empty-cart p {
+      margin-bottom: 20px;
+    }
+
+    .shop-btn {
+      background: #ffd814;
+      border: 1px solid #fcd200;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      color: #0f1111;
+    }
+
+    .shop-btn:hover {
+      background: #f7ca00;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #131921;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+      }
+      .cart-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .item-image {
+        margin-right: 0;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <a href="index.html" class="logo">Nuvexa</a>
+  <div class="search">
+    <input type="text" placeholder="Search Nuvexa">
+    <button>🔍</button>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="nav-link">
+      <div class="top">Hello, Sign in</div>
+      <div>Account & Lists</div>
+    </a>
+    <a href="#" class="nav-link">
+      <div class="top">Returns</div>
+      <div>& Orders</div>
+    </a>
+  </div>
+  <a href="cart.html" class="cart">
+    <span>🛒</span>
+    <span>Cart (<span id="cart-count">0</span>)</span>
+  </a>
+</div>
+
+<div class="cart-container">
+  <div class="cart-items">
+    <div class="cart-header">Shopping Cart</div>
+    <div id="cart-content">
+    </div>
+  </div>
+
+  <div class="cart-summary">
+    <div class="summary-header">Subtotal (0 items): ₹0</div>
+    <div id="subtotal-display" class="subtotal">
+      <span>Subtotal</span>
+      <span>₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to checkout</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 Nuvexa Clone | Web Development Internship Project
+</footer>
+
+<script>
+  // Load cart from localStorage
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // Update cart count in navbar
+  document.getElementById("cart-count").textContent = cart.length;
+
+  // Display cart items
+  const cartContent = document.getElementById("cart-content");
+  const subtotalDisplay = document.getElementById("subtotal-display");
+  const summaryHeader = document.querySelector(".summary-header");
+
+  if (cart.length === 0) {
+    cartContent.innerHTML = `
+      <div class="empty-cart">
+        <h2>Your Amazon Cart is empty</h2>
+        <p>Shop today's deals</p>
+        <a href="index.html" class="shop-btn">Continue shopping</a>
+      </div>
+    `;
+    summaryHeader.textContent = "Subtotal (0 items): ₹0";
+    subtotalDisplay.innerHTML = "<span>Subtotal</span><span>₹0</span>";
+  } else {
+    let total = 0;
+    cart.forEach((item, index) => {
+      total += item.price;
+      cartContent.innerHTML += `
+        <div class="cart-item">
+          <img src="${item.image || 'https://via.placeholder.com/120x120?text=No+Image'}" alt="${item.name}" class="item-image">
+          <div class="item-details">
+            <div class="item-title">${item.name}</div>
+            <div class="item-price">₹${item.price.toLocaleString()}</div>
+            <div class="quantity">
+              <label>Qty:</label>
+              <select onchange="updateQuantity(${index}, this.value)">
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </div>
+            <a href="#" onclick="removeItem(${index})" class="delete-btn">Delete</a>
+          </div>
+        </div>
+      `;
+    });
+
+    summaryHeader.textContent = `Subtotal (${cart.length} ${cart.length === 1 ? 'item' : 'items'}): ₹${total.toLocaleString()}`;
+    subtotalDisplay.innerHTML = `<span>Subtotal (${cart.length} ${cart.length === 1 ? 'item' : 'items'})</span><span>₹${total.toLocaleString()}</span>`;
+  }
+
+  function updateQuantity(index, newQty) {
+    // For simplicity, just update the cart array (in a real app, you'd recalculate totals)
+    // This is a basic implementation
+    location.reload(); // Simple way to refresh
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+    // Redirect to payment page
+    window.location.href = "payment.html";
+  }
+</script>
+
+</body>
+</html>

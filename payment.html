@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment - Nuvexa</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    body {
+      background: #e3e6e6;
+    }
+
+    .navbar {
+      background: #131921;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 8px 10px;
+      height: 60px;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ff9900;
+      margin-right: 20px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .search {
+      flex: 1;
+      display: flex;
+      max-width: 800px;
+    }
+    .search input {
+      flex: 1;
+      padding: 8px;
+      border: none;
+      font-size: 14px;
+    }
+    .search button {
+      background: #febd69;
+      border: none;
+      padding: 8px 12px;
+      cursor: pointer;
+      border-radius: 0 4px 4px 0;
+    }
+    .nav-links {
+      display: flex;
+      margin-left: 20px;
+    }
+    .nav-link {
+      color: #cccccc;
+      font-size: 12px;
+      margin: 0 10px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .nav-link .top {
+      font-size: 14px;
+      color: white;
+      font-weight: bold;
+    }
+    .cart {
+      display: flex;
+      align-items: center;
+      margin-left: 20px;
+      cursor: pointer;
+      text-decoration: none;
+      color: white;
+    }
+    .payment-container {
+      max-width: 1200px;
+      margin: 20px auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .payment-form {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .form-section {
+      margin-bottom: 30px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 20px;
+    }
+
+    .form-section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #0f1111;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #0f1111;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .card-types {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .card-type {
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .card-type.selected {
+      border-color: #ff9900;
+      background: #fff8f0;
+    }
+
+    .cvv-info {
+      font-size: 12px;
+      color: #565959;
+      margin-top: 5px;
+    }
+    .order-summary {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      height: fit-content;
+    }
+
+    .summary-header {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #0f1111;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .summary-total {
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .pay-btn {
+      width: 100%;
+      background: #ffd814;
+      border: 1px solid #fcd200;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .pay-btn:hover {
+      background: #f7ca00;
+    }
+
+    .pay-btn:disabled {
+      background: #ddd;
+      cursor: not-allowed;
+    }
+
+    .secure-text {
+      text-align: center;
+      font-size: 12px;
+      color: #565959;
+      margin-top: 10px;
+    }
+    footer {
+      background: #131921;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .payment-container {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar">
+  <a href="index.html" class="logo">Nuvexa</a>
+  <div class="search">
+    <input type="text" placeholder="Search Nuvexa">
+    <button>🔍</button>
+  </div>
+  <div class="nav-links">
+    <a href="#" class="nav-link">
+      <div class="top">Hello, Sign in</div>
+      <div>Account & Lists</div>
+    </a>
+    <a href="#" class="nav-link">
+      <div class="top">Returns</div>
+      <div>& Orders</div>
+    </a>
+  </div>
+  <a href="cart.html" class="cart">
+    <span>🛒</span>
+    <span>Cart (<span id="cart-count">0</span>)</span>
+  </a>
+</div>
+
+<div class="payment-container">
+  <div class="payment-form">
+    <div class="form-section">
+      <div class="section-title">1. Delivery Address</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" placeholder="Enter first name">
+        </div>
+        <div class="form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" placeholder="Enter last name">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="address">Address</label>
+        <input type="text" id="address" placeholder="Street address, P.O. box, company name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="city">City</label>
+          <input type="text" id="city" placeholder="Enter city">
+        </div>
+        <div class="form-group">
+          <label for="zipCode">ZIP Code</label>
+          <input type="text" id="zipCode" placeholder="Enter ZIP code">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="state">State</label>
+          <select id="state">
+            <option value="">Select State</option>
+            <option value="AP">Andhra Pradesh</option>
+            <option value="AR">Arunachal Pradesh</option>
+            <option value="AS">Assam</option>
+            <option value="BR">Bihar</option>
+            <option value="CG">Chhattisgarh</option>
+            <option value="GA">Goa</option>
+            <option value="GJ">Gujarat</option>
+            <option value="HR">Haryana</option>
+            <option value="HP">Himachal Pradesh</option>
+            <option value="JK">Jammu and Kashmir</option>
+            <option value="JH">Jharkhand</option>
+            <option value="KA">Karnataka</option>
+            <option value="KL">Kerala</option>
+            <option value="MP">Madhya Pradesh</option>
+            <option value="MH">Maharashtra</option>
+            <option value="MN">Manipur</option>
+            <option value="ML">Meghalaya</option>
+            <option value="MZ">Mizoram</option>
+            <option value="NL">Nagaland</option>
+            <option value="OR">Odisha</option>
+            <option value="PB">Punjab</option>
+            <option value="RJ">Rajasthan</option>
+            <option value="SK">Sikkim</option>
+            <option value="TN">Tamil Nadu</option>
+            <option value="TG">Telangana</option>
+            <option value="TR">Tripura</option>
+            <option value="UP">Uttar Pradesh</option>
+            <option value="UT">Uttarakhand</option>
+            <option value="WB">West Bengal</option>
+            <option value="AN">Andaman and Nicobar Islands</option>
+            <option value="CH">Chandigarh</option>
+            <option value="DN">Dadra and Nagar Haveli</option>
+            <option value="DD">Daman and Diu</option>
+            <option value="DL">Delhi</option>
+            <option value="LD">Lakshadweep</option>
+            <option value="PY">Puducherry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="Enter phone number">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-title">2. Payment Method</div>
+      <div class="card-types">
+        <div class="card-type selected" data-type="visa">💳 Visa</div>
+        <div class="card-type" data-type="mastercard">💳 Mastercard</div>
+        <div class="card-type" data-type="amex">💳 American Express</div>
+        <div class="card-type" data-type="paypal">🅿️ PayPal</div>
+      </div>
+      <div class="form-group">
+        <label for="cardNumber">Card Number</label>
+        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="expiryMonth">Expiry Month</label>
+          <select id="expiryMonth">
+            <option value="">Month</option>
+            <option value="01">01</option>
+            <option value="02">02</option>
+            <option value="03">03</option>
+            <option value="04">04</option>
+            <option value="05">05</option>
+            <option value="06">06</option>
+            <option value="07">07</option>
+            <option value="08">08</option>
+            <option value="09">09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="expiryYear">Expiry Year</label>
+          <select id="expiryYear">
+            <option value="">Year</option>
+            <option value="2026">2026</option>
+            <option value="2027">2027</option>
+            <option value="2028">2028</option>
+            <option value="2029">2029</option>
+            <option value="2030">2030</option>
+            <option value="2031">2031</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cvv">CVV</label>
+        <input type="text" id="cvv" placeholder="123" maxlength="4">
+        <div class="cvv-info">3 or 4 digits usually found on the back of your card</div>
+      </div>
+      <div class="form-group">
+        <label for="cardName">Name on Card</label>
+        <input type="text" id="cardName" placeholder="Enter name as shown on card">
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="section-title">3. Billing Address</div>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" id="sameAddress" checked> Same as shipping address
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="order-summary">
+    <div class="summary-header">Order Summary</div>
+    <div id="order-items">
+    </div>
+    <div class="summary-item summary-total">
+      <span>Total</span>
+      <span id="total-amount">₹0</span>
+    </div>
+    <button class="pay-btn" onclick="processPayment()" id="payBtn">Complete Purchase</button>
+    <div class="secure-text">🔒 Secure payment powered by SSL encryption</div>
+  </div>
+</div>
+
+<footer>
+  © 2026 Nuvexa Clone | Web Development Internship Project
+</footer>
+
+<script>
+  // Load cart from localStorage
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  // Update cart count in navbar
+  document.getElementById("cart-count").textContent = cart.length;
+
+  // Display order items
+  const orderItems = document.getElementById("order-items");
+  const totalAmount = document.getElementById("total-amount");
+  let total = 0;
+
+  if (cart.length === 0) {
+    window.location.href = "cart.html";
+  } else {
+    cart.forEach((item) => {
+      total += item.price;
+      orderItems.innerHTML += `
+        <div class="summary-item">
+          <span>${item.name}</span>
+          <span>₹${item.price.toLocaleString()}</span>
+        </div>
+      `;
+    });
+
+    totalAmount.textContent = `₹${total.toLocaleString()}`;
+  }
+
+  // Card type selection
+  const cardTypes = document.querySelectorAll('.card-type');
+  cardTypes.forEach(card => {
+    card.addEventListener('click', () => {
+      cardTypes.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+    });
+  });
+
+  // Form validation
+  function validateForm() {
+    const requiredFields = [
+      'firstName', 'lastName', 'address', 'city', 'zipCode', 'state', 'phone',
+      'cardNumber', 'expiryMonth', 'expiryYear', 'cvv', 'cardName'
+    ];
+
+    for (let field of requiredFields) {
+      const element = document.getElementById(field);
+      if (!element.value.trim()) {
+        alert(`Please fill in the ${element.previousElementSibling.textContent}`);
+        element.focus();
+        return false;
+      }
+    }
+
+    // Basic card number validation
+    const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+    if (cardNumber.length < 13 || cardNumber.length > 19) {
+      alert('Please enter a valid card number');
+      document.getElementById('cardNumber').focus();
+      return false;
+    }
+
+    // CVV validation
+    const cvv = document.getElementById('cvv').value;
+    if (cvv.length < 3 || cvv.length > 4) {
+      alert('Please enter a valid CVV');
+      document.getElementById('cvv').focus();
+      return false;
+    }
+
+    return true;
+  }
+
+  function processPayment() {
+    if (!validateForm()) {
+      return;
+    }
+
+    const payBtn = document.getElementById('payBtn');
+    payBtn.disabled = true;
+    payBtn.textContent = 'Processing...';
+
+    // Simulate payment processing
+    setTimeout(() => {
+      // Generate order ID
+      const orderId = 'ORD-' + Date.now();
+
+      // Store order details
+      const orderDetails = {
+        orderId: orderId,
+        items: cart,
+        total: total,
+        date: new Date().toISOString(),
+        shipping: {
+          firstName: document.getElementById('firstName').value,
+          lastName: document.getElementById('lastName').value,
+          address: document.getElementById('address').value,
+          city: document.getElementById('city').value,
+          zipCode: document.getElementById('zipCode').value,
+          state: document.getElementById('state').value,
+          phone: document.getElementById('phone').value
+        }
+      };
+
+      localStorage.setItem('lastOrder', JSON.stringify(orderDetails));
+      localStorage.removeItem('cart');
+
+      // Redirect to confirmation page
+      window.location.href = 'confirmation.html';
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
